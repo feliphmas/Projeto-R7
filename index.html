@@ -33,8 +33,8 @@
   <symbol id="social-linkedin" fill="none" viewBox="0 0 30 30"><path fill="currentColor" d="M22 22v-5.224c0-2.567-.552-4.528-3.547-4.528-1.444 0-2.407.785-2.8 1.533h-.035V12.48h-2.835V22h2.96v-4.724c0-1.248.232-2.443 1.765-2.443 1.515 0 1.533 1.409 1.533 2.514v4.635h2.96zM7.969 12.48h2.96V22h-2.96zM9.45 7.738c-.945 0-1.712.767-1.712 1.712s.767 1.729 1.712 1.729 1.711-.784 1.711-1.73c0-.944-.766-1.711-1.711-1.711"/></symbol>
 </svg>
 
-<!-- Fixed Navbar -->
-<header id="pf-header" class="promo-header ui-orange ui-background">
+<!-- Fixed Navbar (aparece após rolar o vídeo inicial) -->
+<header id="pf-header" class="promo-header ui-orange ui-background is-hidden-on-intro">
   <div class="pf-header-inner">
     <div class="pf-brand">
       <a class="btn btn--link btn--accent btn--text-smaller" href="#inicio">
@@ -103,6 +103,23 @@
   </nav>
   <p style="margin:0;font-size:13px;color:rgba(255,255,255,.65);">Desenvolvimento de Sistemas · Interfaces Web &amp; Produto</p>
 </div>
+
+<!-- 0. VÍDEO PRINCIPAL DE ABERTURA -->
+<section id="video-intro" class="pf-video-intro" aria-label="Vídeo de apresentação">
+  <div class="pf-video-sticky">
+    <video id="pf-intro-video" class="pf-video-bg" autoplay muted loop playsinline preload="metadata">
+      <source src="assets/video/intro.mp4" type="video/mp4">
+    </video>
+    <div class="pf-video-overlay" aria-hidden="true"></div>
+    <div class="pf-video-content">
+      <div>
+        <span class="pf-card-label">Felipe Fialho · Portfólio 2026</span>
+        <p class="pf-video-placeholder">Espaço reservado para o vídeo principal (MP4 / WebM)</p>
+      </div>
+      <a class="pf-video-scroll" href="#inicio">Role para entrar no site ↓</a>
+    </div>
+  </div>
+</section>
 
 <main id="conteudo-principal">
   <!-- 1. HERO -->

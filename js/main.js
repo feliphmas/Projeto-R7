@@ -1,13 +1,32 @@
 (function () {
-  /* 1. Dynamic header theme + active nav link */
+  /* 1. Dynamic header theme + active nav link + video intro visibility */
   var header = document.getElementById('pf-header');
+  var videoIntro = document.getElementById('video-intro');
+  var introVideoEl = document.getElementById('pf-intro-video');
   var sections = [].slice.call(document.querySelectorAll('section[data-theme]'));
   var navLinks = [].slice.call(document.querySelectorAll('.pf-nav-links a[href^="#"]'));
   var themes = ['ui-orange', 'ui-green', 'ui-pink', 'ui-blue', 'ui-dark'];
 
+  if (introVideoEl && videoIntro) {
+    if (introVideoEl.readyState >= 2) {
+      videoIntro.classList.add('has-video');
+    } else {
+      introVideoEl.addEventListener('loadeddata', function () {
+        videoIntro.classList.add('has-video');
+      });
+    }
+  }
+
   function updateHeaderState() {
-    var y = window.scrollY + 90;
-    header.classList.toggle('is-scrolled', window.scrollY > 12);
+    var scrollTop = window.scrollY;
+    var y = scrollTop + 90;
+
+    if (videoIntro) {
+      var introLimit = videoIntro.offsetTop + videoIntro.offsetHeight - 140;
+      header.classList.toggle('is-hidden-on-intro', scrollTop < introLimit);
+    }
+
+    header.classList.toggle('is-scrolled', scrollTop > 12);
 
     var active = sections[0];
     for (var i = 0; i < sections.length; i++) {

@@ -46,11 +46,106 @@ body.is-locked {
   left: 12px;
 }
 
+/* ---------------- Video Intro (antes do site aparecer) ---------------- */
+.pf-video-intro {
+  position: relative;
+  height: 115svh;
+  background: #070707;
+  color: #fff;
+  z-index: 1;
+}
+
+.pf-video-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 48px);
+  background: radial-gradient(circle at 75% 30%, rgba(244, 121, 58, .22), transparent 55%), #070707;
+}
+
+.pf-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.pf-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .22) 45%, rgba(0, 0, 0, .4) 100%);
+  pointer-events: none;
+}
+
+.pf-video-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--pf-max);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pf-video-placeholder {
+  font: 400 12px/1.5 var(--pf-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .72);
+  margin: 8px 0 0;
+}
+
+.pf-video-intro.has-video .pf-video-placeholder {
+  display: none;
+}
+
+.pf-video-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, .36);
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  text-decoration: none;
+  font: 400 12px/1 var(--pf-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.pf-video-scroll:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Site content slides over the sticky video */
+#conteudo-principal {
+  position: relative;
+  z-index: 2;
+}
+
 /* ---------------- Header ---------------- */
 #pf-header {
   z-index: 60;
-  transition: background-color .45s ease, border-color .45s ease;
+  transition: background-color .45s ease, border-color .45s ease, opacity .35s ease, transform .35s ease;
   background: var(--t-background);
+}
+
+#pf-header.is-hidden-on-intro {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
 #pf-header.is-scrolled {
