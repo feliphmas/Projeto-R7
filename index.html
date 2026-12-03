@@ -3,792 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Felipe Fialho — Portfólio · 1º DS ETEC</title>
-<meta name="description" content="Portfólio de Felipe Fialho, estudante do 1º ano de Desenvolvimento de Sistemas na ETEC Dra. Maria Augusta Saraiva. Projetos, habilidades em HTML, CSS, JavaScript, Supabase e trajetória.">
+<title>Felipe Fialho — Desenvolvedor Front-end &amp; Interfaces Web</title>
+<meta name="description" content="Portfólio profissional de Felipe Fialho, desenvolvedor front-end focado em interfaces web modernas, responsivas e acessíveis. Projetos com HTML5, CSS3, JavaScript e Supabase.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Felipe Fialho — Desenvolvedor Front-end &amp; Interfaces Web">
+<meta property="og:description" content="Portfólio profissional de Felipe Fialho: projetos web, habilidades em HTML5, CSS3, JavaScript e Supabase, atuação no Echo Mind e startup em desenvolvimento.">
+<!-- TODO: Adicionar og:image quando as fotos/imagens estiverem prontas -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Felipe Fialho — Desenvolvedor Front-end">
+<meta name="twitter:description" content="Interfaces web modernas, responsivas e focadas na experiência do usuário.">
 <link rel="icon" href="assets/overview/assets/follow.art/favicon.ico">
 <link rel="stylesheet" href="assets/catalog/follow-ssr.css">
 <link rel="stylesheet" href="assets/overview/assets/follow.art/_nuxt/entry.D4FdtiYZ.css">
 <link rel="stylesheet" href="assets/overview/assets/follow.art/_nuxt/TextUnderlineAnimation.DJa__wPY.css">
 <link rel="stylesheet" href="assets/catalog/fonts.css">
-<style>
-/* ================================================================
-   Portfolio Styles — built on FOLLOW.ART Design System tokens
-   Unlayered so layout overrides sit cleanly above @layer rules.
-   ================================================================ */
-:root {
-  --pf-nav-h: 64px;
-  --pf-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --pf-max: 1240px;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--pf-nav-h) + 16px);
-}
-
-body {
-  margin: 0;
-  background: var(--c-orange, #f4793a);
-  color: var(--t-text, #fff);
-  font-family: HeadingNow, Helvetica, Arial, sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ---------------- Header ---------------- */
-#pf-header {
-  z-index: 60;
-  transition: background-color .45s ease, border-color .45s ease;
-  background: var(--t-background);
-}
-
-#pf-header.is-scrolled {
-  border-bottom: 1px solid var(--t-line);
-}
-
-.pf-header-inner {
-  max-width: var(--pf-max);
-  margin: 0 auto;
-  height: var(--pf-nav-h);
-  padding: 0 clamp(16px, 3.4vw, 40px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.pf-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  min-width: 0;
-}
-
-.pf-brand-sub {
-  font-size: 12px;
-  letter-spacing: -.01em;
-  color: var(--t-small);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pf-nav-links {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2vw, 28px);
-}
-
-.pf-nav-links a {
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.pf-menu-btn {
-  display: none;
-  background: transparent;
-  border: 0;
-  color: var(--t-text);
-  padding: 8px;
-  cursor: pointer;
-}
-
-/* Mobile drawer */
-#pf-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 24px clamp(20px, 5vw, 40px) 40px;
-  background: var(--c-black, #000);
-  color: var(--c-white, #fff);
-}
-
-#pf-drawer.is-open { display: flex; }
-
-.pf-drawer-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.pf-drawer-close {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, .28);
-  color: #fff;
-  padding: 8px 14px;
-  font: 400 13px/1 var(--pf-mono);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  cursor: pointer;
-}
-
-.pf-drawer-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.pf-drawer-nav a {
-  font: 700 clamp(40px, 10vw, 68px)/.9 Hardbop, Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  color: #fff;
-  text-decoration: none;
-  transition: color .2s ease, transform .2s ease;
-}
-
-.pf-drawer-nav a:hover {
-  color: var(--c-orange, #f4793a);
-  transform: translateX(8px);
-}
-
-/* ---------------- Section Layout ---------------- */
-.pf-section {
-  position: relative;
-  background: var(--t-background);
-  color: var(--t-text);
-  padding: clamp(64px, 9vw, 120px) clamp(16px, 3.4vw, 40px);
-  overflow: hidden;
-}
-
-.pf-section--hero {
-  min-height: 100svh;
-  padding-top: calc(var(--pf-nav-h) + clamp(36px, 6vw, 72px));
-  padding-bottom: clamp(48px, 7vw, 88px);
-  display: flex;
-  align-items: center;
-}
-
-.pf-container {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: var(--pf-max);
-  margin: 0 auto;
-}
-
-.pf-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 12px;
-  background: rgba(0, 0, 0, .82);
-  color: #fff;
-  font: 400 11.5px/1.2 var(--pf-mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  margin-bottom: 22px;
-}
-
-.pf-eyebrow .dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--c-orange, #f4793a);
-  display: inline-block;
-}
-
-.pf-display {
-  margin: 0;
-  font: 700 clamp(62px, 12.5vw, 180px)/.84 Hardbop, Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -.01em;
-  color: var(--t-heading);
-}
-
-.pf-display--section {
-  font-size: clamp(54px, 8.2vw, 124px);
-  line-height: .86;
-}
-
-.pf-title-wrap {
-  position: relative;
-  display: inline-block;
-  margin-bottom: clamp(24px, 4vw, 44px);
-}
-
-.pf-deco-star {
-  position: absolute;
-  top: -18px;
-  right: -48px;
-  width: clamp(36px, 4.4vw, 62px);
-  height: auto;
-  pointer-events: none;
-}
-
-.pf-deco-line {
-  display: block;
-  width: clamp(180px, 28vw, 360px);
-  height: auto;
-  margin-top: 10px;
-}
-
-/* ---------------- Hero ---------------- */
-#pf-hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  opacity: .55;
-}
-
-.pf-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: end;
-  margin-top: clamp(24px, 4vw, 44px);
-}
-
-.pf-hero-quote {
-  margin: 0;
-  font-size: clamp(22px, 2.5vw, 36px);
-  line-height: 1.24;
-  letter-spacing: -.02em;
-  color: var(--t-text);
-  max-width: 28ch;
-}
-
-.pf-hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  margin-top: 22px;
-  font: 400 12.5px/1.5 var(--pf-mono);
-  color: var(--t-heading);
-}
-
-.pf-hero-meta span {
-  padding: 5px 10px;
-  border: 1px solid rgba(0, 0, 0, .28);
-  background: rgba(255, 255, 255, .14);
-}
-
-.pf-hero-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.pf-cta-row {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
-.pf-cta-arrow {
-  position: absolute;
-  left: -76px;
-  top: -36px;
-  width: 64px;
-  height: auto;
-  pointer-events: none;
-}
-
-.pf-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 15px 22px;
-  border: 1.5px solid var(--t-heading);
-  color: var(--t-heading);
-  text-decoration: none;
-  font-size: 15px;
-  letter-spacing: -.02em;
-  transition: background-color .2s ease, color .2s ease;
-}
-
-.pf-btn-secondary:hover {
-  background: var(--t-heading);
-  color: var(--t-background);
-}
-
-/* ---------------- About ---------------- */
-.pf-about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
-}
-
-.pf-lead {
-  margin: 0 0 20px;
-  font-size: clamp(20px, 2.2vw, 30px);
-  line-height: 1.32;
-  letter-spacing: -.02em;
-  color: var(--t-text);
-}
-
-.pf-body {
-  margin: 0 0 18px;
-  font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.55;
-  letter-spacing: -.01em;
-  color: var(--t-text);
-  opacity: .94;
-}
-
-.pf-info-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.pf-card-dark {
-  background: var(--c-black, #000);
-  color: var(--c-white, #fff);
-  padding: clamp(20px, 2.4vw, 28px);
-  border: 1px solid rgba(255, 255, 255, .14);
-}
-
-.pf-card-label {
-  display: block;
-  font: 400 11px/1.2 var(--pf-mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--c-orange, #f4793a);
-  margin-bottom: 8px;
-}
-
-.pf-card-dark h3 {
-  margin: 0 0 8px;
-  font: 700 clamp(24px, 2.4vw, 32px)/1 Hardbop, Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.pf-card-dark p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, .82);
-}
-
-/* ---------------- Skills ---------------- */
-.pf-skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2.5vw, 28px);
-}
-
-.pf-skill-panel {
-  background: rgba(0, 0, 0, .86);
-  color: #fff;
-  padding: clamp(22px, 3vw, 34px);
-  border: 1px solid rgba(255, 255, 255, .16);
-}
-
-.pf-skill-panel h3 {
-  margin: 0 0 18px;
-  font: 700 clamp(28px, 3vw, 40px)/.95 Hardbop, Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.pf-skill-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pf-skill-item {
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, .16);
-}
-
-.pf-skill-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-
-.pf-skill-head strong {
-  font-size: 17px;
-  font-weight: 400;
-  color: #fff;
-}
-
-.pf-skill-head code {
-  font: 400 11px/1 var(--pf-mono);
-  color: var(--c-orange, #f4793a);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-}
-
-.pf-skill-item p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, .74);
-}
-
-.pf-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
-}
-
-.pf-pill {
-  padding: 8px 13px;
-  background: rgba(0, 0, 0, .84);
-  color: #fff;
-  font: 400 12px/1 var(--pf-mono);
-  letter-spacing: .04em;
-  border: 1px solid rgba(255, 255, 255, .16);
-}
-
-/* ---------------- Projects ---------------- */
-.pf-projects-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr);
-  gap: clamp(20px, 2.8vw, 32px);
-  align-items: stretch;
-}
-
-.pf-project-featured {
-  background: var(--c-black, #000);
-  color: #fff;
-  padding: clamp(24px, 3.4vw, 42px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  border: 1px solid rgba(255, 255, 255, .16);
-}
-
-.pf-project-featured h3 {
-  margin: 8px 0 14px;
-  font: 700 clamp(40px, 5vw, 68px)/.9 Hardbop, Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.pf-project-desc {
-  margin: 0 0 18px;
-  font-size: clamp(16px, 1.45vw, 20px);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, .9);
-}
-
-.pf-project-role {
-  padding: 14px 16px;
-  border-left: 3px solid var(--c-orange, #f4793a);
-  background: rgba(255, 255, 255, .05);
-  margin-bottom: 18px;
-}
-
-.pf-project-role strong {
-  display: block;
-  font: 400 11px/1.2 var(--pf-mono);
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: var(--c-orange, #f4793a);
-  margin-bottom: 6px;
-}
-
-.pf-project-role p {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, .86);
-}
-
-.pf-tech-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.pf-tech-tag {
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 255, 255, .22);
-  font: 400 11.5px/1 var(--pf-mono);
-  color: #fff;
-}
-
-.pf-project-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 8px;
-}
-
-.pf-btn-outline-light {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
-  border: 1px solid #fff;
-  background: transparent;
-  color: #fff;
-  text-decoration: none;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background-color .2s ease, color .2s ease;
-}
-
-.pf-btn-outline-light:hover {
-  background: #fff;
-  color: #000;
-}
-
-.pf-btn-accent-solid {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
-  border: 1px solid var(--c-orange, #f4793a);
-  background: var(--c-orange, #f4793a);
-  color: #000;
-  text-decoration: none;
-  font-size: 14px;
-  cursor: pointer;
-  transition: opacity .2s ease;
-}
-
-.pf-btn-accent-solid:hover { opacity: .9; }
-
-.pf-project-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  background: rgba(0, 0, 0, .74);
-  color: #fff;
-  padding: clamp(22px, 3vw, 32px);
-  border: 1px solid rgba(255, 255, 255, .16);
-}
-
-.pf-project-side h3 {
-  margin: 6px 0 10px;
-  font: 700 clamp(30px, 3.2vw, 44px)/.95 Hardbop, Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.pf-project-side p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, .8);
-}
-
-/* ---------------- Timeline / Extras ---------------- */
-.pf-timeline {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.pf-step {
-  padding: clamp(20px, 2.6vw, 28px);
-  border-top: 2px solid var(--c-orange, #f4793a);
-  background: rgba(255, 255, 255, .04);
-}
-
-.pf-step h3 {
-  margin: 8px 0 10px;
-  font: 700 clamp(26px, 2.5vw, 34px)/.96 Hardbop, Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.pf-step p {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, .78);
-}
-
-/* ---------------- Contact & Footer ---------------- */
-.pf-contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(24px, 4vw, 48px);
-  align-items: end;
-}
-
-.pf-contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pf-contact-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 16px 20px;
-  background: var(--c-black, #000);
-  color: #fff;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, .14);
-  transition: transform .18s ease, border-color .18s ease;
-}
-
-.pf-contact-card:hover {
-  transform: translateX(6px);
-  border-color: #fff;
-}
-
-.pf-contact-card small {
-  display: block;
-  font: 400 10.5px/1 var(--pf-mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--c-orange, #f4793a);
-  margin-bottom: 5px;
-}
-
-.pf-contact-card strong {
-  font-size: 16px;
-  font-weight: 400;
-  color: #fff;
-  word-break: break-all;
-}
-
-.pf-copy-btn {
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, .12);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, .25);
-  font: 400 11px/1 var(--pf-mono);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.pf-copy-btn:hover { background: #fff; color: #000; }
-
-.pf-footer {
-  margin-top: clamp(44px, 6vw, 72px);
-  padding-top: 22px;
-  border-top: 1px solid var(--t-line);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-size: 13.5px;
-  color: var(--t-heading);
-}
-
-.pf-footer a {
-  color: var(--t-heading);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* ---------------- Modal ---------------- */
-.pf-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, .78);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.pf-modal-backdrop.is-open { display: flex; }
-
-.pf-modal {
-  width: 100%;
-  max-width: 640px;
-  background: #0b0b0b;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, .22);
-  padding: clamp(22px, 3vw, 34px);
-}
-
-.pf-modal-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.pf-modal h3 {
-  margin: 6px 0 0;
-  font: 700 clamp(34px, 4vw, 48px)/.92 Hardbop, Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-}
-
-.pf-modal p {
-  margin: 0 0 14px;
-  font-size: 15px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, .86);
-}
-
-/* ---------------- Reveal animation ---------------- */
-.pf-reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
-}
-
-.pf-reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* ---------------- Responsive ---------------- */
-@media (max-width: 960px) {
-  .pf-hero-grid,
-  .pf-about-grid,
-  .pf-projects-wrap,
-  .pf-contact-grid,
-  .pf-skills-grid,
-  .pf-timeline {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .pf-cta-arrow { display: none; }
-}
-
-@media (max-width: 767px) {
-  .pf-nav-links,
-  .pf-brand-sub { display: none; }
-  .pf-menu-btn { display: inline-flex; align-items: center; }
-  .pf-deco-star { right: -26px; top: -12px; width: 34px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .pf-reveal { opacity: 1; transform: none; transition: none; }
-  .icon-shake, .icon-shake-reverse { animation: none !important; }
-}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body class="ui-orange ui-background">
 
-<!-- SVG Sprite reused from Design System -->
+<a class="pf-skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+<!-- SVG Sprite -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <symbol id="hover" fill="none" viewBox="0 0 173 22"><path fill="currentColor" fill-rule="evenodd" d="M97 21.8h-9.6l-9.8.1h-1l-6.2.1h-9.8a363 363 0 0 1-18.6-.2 44 44 0 0 1-2.5-.1c.3-.1.4-.2.1-.2l-.5.2-1 .2c-.6 0-.7-.1-.6-.4 0-.2 0-.2-.4 0-.5.3-1.5.4-2 0l-1 .1q-.3.3-.6 0h-1c.1-.2 0-.2-.1-.2l-.4.1c0 .2-1.3.2-1.8 0h-1l-1 .2a175 175 0 0 0-10.6-.4c-.7 0-1 0-1-.3v-.3l-.6.3c-.5.3-.9.4-1.6.3l-1.1-.2h-1.4l-1.1-.1-.5-.2c-.3 0-.5.1-.5.2s-.2.2-.5 0c-.3 0-.4-.2-.3-.3q.3-.3.3 0h2c.2.1 3 0 3-.1l.5-.2c.3 0 .5.1.5.2h.7l1.8-.1 1.1.1c0 .2 0 .3.3.1s1.3-.1 1.8.2h.2c0-.2.8-.3 3.1-.3h3c-.3.2.7.2 1.3 0h.4c0 .2.5.2 1.2.1h1.1l.6.3c.2 0 .4 0 .3-.1-.1 0 0-.2.2-.3.4-.2.5-.1.7.1.1.3.3.4.5.2s.4-.2 1.1 0h.9c0-.2.3-.2.6-.2a8 8 0 0 0 1.8 0c.9-.2 1.3-.2 1.6 0h.9c.3-.2.4-.2.2 0-.2.4.2.4.9 0 .6-.2 1.1-.2 1.9 0l.6.2a24.7 24.7 0 0 1 5.8-.2l.4-.2c.2 0 .2 0 .1.2h.3c.3 0 .5-.1.5-.2h.6c.3 0 .6 0 .8-.2.2-.1.3-.1.1.2s.3.4.7.1h.5a67 67 0 0 0 8.4-.3c-.1-.2-.6-.2-1.3-.2h-1.3l-1-.3c-.7 0-1 0-1 .2s-.2.2-.8.2h-1l.9-.1c.7-.1.7-.2 0-.2l-.9-.1h-1.7c-.5 0-.5 0 0 .2.3.3.3.3-.1.3-.3 0-.6-.1-.7-.3-.2-.2-.5-.2-1.3-.2h-1.4c-.1-.2-.4-.2-1 0h-4.9l-4.7-.1c-1.3-.2-2.7 0-2.4.4 0 .1 0 .2-.2.2s-.3-.1-.3-.2c0-.2-.4-.3-1-.2L20 20l-15 .3-1.3-.5a10 10 0 0 0-1.5-.4s-.1 0 0-.1l-.3-.1-.4-.2.3-.1c.2 0 .2 0 .1-.2 0-.2 0-.4.2-.6.3-.3.2-.4 0-.4q-.45 0 0-.3c.7-.4 1-.4.8-.1-.1 0-.1.1 0 0 .8-.3-.3-1.5-1.4-1.5-.6 0-1-.6-.5-.8.2-.1.2-.3 0-.3l-.3-.4c0-.4 1-.8 1.4-.5h.5c.4-.4.3-.5-.2-.5l-.7-.2c-.2-.2-.6-.3-1-.3-.5 0-.6-.2-.7-.7 0-.4.1-.7.3-.7q.3 0 0 0c-.2-.2.4-.8 1-.8 1 0 .3-.4-.7-.4a1 1 0 0 1-.5-.2c-.3-.1.3-1.8.8-2l3.7-.3a44 44 0 0 0 4.2-.2h1l1 .1c.2.1 0 .2-.2.2-.3 0-.4.1-.3.2.4.3 1 .1 1.5-.3.3-.4.5-.5.8-.4s.4.1.4 0l1.9-.1 2.4-.1c.6-.2.6-.2 0-.4l-1.2-.3c-.5-.2-.7-.3-.8-.9 0-.3 0-.7.2-.7v-.5l-.1-.4H17c1.5.1 1.7.1 1.4-.2-.2-.4 1-.5 1.7-.2.3.2.4.3.2.3s-.4 0-.4.2h1.6l.8-.3c.3-.1.5-.2.6-.1 0 .2.7.1 1 0H25l.7.2c-.2-.2 0-.2.3-.3h3c2.5-.2 3.4-.3 3.4-.6s.3-.3.8 0c.4.2.5.2.5 0 0-.4-1.7-.7-1.7-.7l5-1.5c.3.2.5.2.5.1 0 0 .2-.2.5-.2.3-.1.5 0 .4.1 0 .1 0 .2.3.2l.2-.2h.9c.7.2 2.3 0 2.3-.3 0-.2-.2-.2-.5 0-.3.1-.4.1-.4 0 0-.2.3-.3.6-.4.5 0 .7 0 .6.5 0 .2.1.2.5.1h.7c0 .2.7.2 1.3.2H46c.1.2.4.1.6 0 .5-.4 1-.5.8-.2-.1.1 0 .2.1.2.2 0 .3-.2.3-.3-.1-.2.2-.3 1.1-.4.7 0 1.2 0 1 .1 0 .1 0 .2.2.3h.3c0-.1 0-.2.2-.2s.3 0 .4.2c0 .2.1.4.3.5.3.2.8 0 .6-.3-.1 0 0-.2.3-.2l.6.2c0 .2.1.2.3.2h.6c.2.2.7.3 1.3.3.7 0 1 0 1-.3 0-.6.6-.6 1.1 0l1 .2h.7c-.1.2 0 .2.2.2s.3 0 .2-.2L59 .8h-.9c-.5 0-.7 0-.6-.1.3-.4 1.3-.5 2.5-.3.6.2 1.2.2 1.5 0 .4 0 .7 0 1 .2.3.3.3.3-.1.3-.3 0-.5.1-.5.2 0 .2 1 .3 1.2.1h.5a86 86 0 0 0 7.1.2c0 .3 1.4.3 2.3 0 1.2-.3 1.2-.3.1-.3h-3.4c-.2-.2.1-.3 1-.4H72c0 .1.3.2.5.1h1.2c.5.2.8.2 1 0l.7.1v.3l-.4.1s.6.2 1.3.2c1.2 0 1.4 0 1.7-.4.1-.2.4-.3.6-.2q.3 0 0 .3c-.5.3-.2.5.8.4.9 0 1-.1.5-.3-.2 0-.3-.2-.3-.3s0-.1.1 0 .4.2.7.1h.3c-.3.3.4.5 1.8.5a84 84 0 0 1 4.1 0h.6c.4 0 .5 0 .3-.3s.4-.3.8 0c.3.3.4.3.5 0 .2-.3.9-.3.9 0 0 .1-.1.2-.3.2s-.4.1-.3.2h.3c.2 0 .3 0 .3.2h.3c.1-.2.6-.2.9-.2.4 0 .6 0 .5-.3 0-.3 0-.3.4 0 .3.1.5.2 1 0H94c.5 0 .7 0 .5.2-.1.2.1.3 1.3.2 1.7 0 1.7 0 1.1-.5-.2-.2-.1-.2.2 0 .2.1.6.2.7.1.1 0 .2 0 0 .2-.1.2 0 .3.3.1h.7c.1 0 .1 0 0-.1-.3-.3 1-.4 1.3-.1l-.2.1q-.45 0 0 .3c.4.2.5.2.8 0 .1-.2.5-.3.9-.3.3 0 .6 0 .6-.2l.3-.1c.2 0 .3 0 0 .3l-.2.3a75 75 0 0 0 6.2 0q.6-.45-.3-.3c-.2 0-.3.2-.2.2.1.1 0 .2-.3 0-.6-.1-2 0-2.2.1s-.4 0-.6-.1c-.3-.3-.2-.3 1.8-.4 2 0 2.2 0 2.1.3 0 .3.3.4 2 .5h2.3l.7.1h1.8l1.6.2 2 .2 1-.2c.6-.3.8-.3 1.3-.2l1.2.2c.4 0 .2-.2-.5-.3-.8-.2-1.4-.3-1.7-.2-.4.2-.9.1-1.4 0-.4-.1-.9-.2-1-.1q-.3 0 0 0c0-.2-.1-.3-.4-.3-.5 0-.5-.1 0-.1l1.1.1q.6.3.3 0c-.4-.2 0-.2.6 0 .5.2.6.2 1 .1.3-.2.6-.1 1 0 .4.2 1 .3 1.3.3l.6.1c-.2.3.4.2.6 0s.1-.3-.2-.2q-.3 0 0 0c0-.2.4-.2 1 0 .9.2 1.6.2 1.8 0 .1-.1.2 0 .2.2 0 .3.2.4.6.4.2 0 .5 0 .5.2h2c1.5 0 2 0 2-.3l.6-.3c.4 0 .5 0 .3.3-.1.2 0 .2.4.1l.5.1c0 .2.3.2.9.2.6-.1.7-.2.3-.4-.3 0-.5-.2-.5-.2a54 54 0 0 1 5.4.1q.75.3-.3.3h-1c-.3-.4-1.8-.3-1.8 0 0 .1-.1.2-.3.2h-.4c0 .2.4.2 1 .1 0 0 .1 0 0-.1 0-.2 1-.2 1.2 0 .4.3 2 .1 2.6-.3.4-.3.7-.4 1.2-.2h1.2l.7.1c0 .2.2.2.9 0h4.1l1.8.1c.5 0 1 .1.9.2h.5c1.1 0 1.7.2 1.3.6-.3.3-.2.3.6.5.6.2 1.2.2 1.3.2h.5c.1.2.2.2.2 0 0 0 .2-.1.4 0h1.4l2.6.2c1.2 0 1.5.1 1.4.3s0 .2.2.2l1-.2h1c.2.2.9.2 1.5.2.8 0 1 0 .9.2-.2.2.3.2 1 0 .2 0 .4 0 .5.2.2.2.1.3-.2.2-.3 0-.4 0-.3.2.2.2 2.2.8 3.5 1.1l1 .3h.5c.5 0 .5 0 0 .2-.2 0-.5.3-.6.5l-.6.2h-.7c-.4.2-.8.2-6 .1-1.4 0-2.4 2.8-2.4 2.8s-6.2.3-6.2.7.3.5 1.8 1l2.1.5c.7 0-.2.6-1.4.8-1 .2-2.8.3-8 .4-3.6 0-6.6.1-6.6.2l1 .4h.7a21 21 0 0 0 1 .3c-.4 0-.7.1-.8.3-.2.5-1.8.6-8.7.6-6 0-7.4.1-6.5.4.3 0 .4.2.2.3-.3 0-.4.2-.2.6l2.5.8c1.7.4 2.5.7 2.4.8l-.2.4c0 .2-2 .5-4.1.5-2.2 0-3.7.2-4 .5-.3.2-3.7.5-9 .6a91 91 0 0 0-9.2.5 333 333 0 0 0-12.1.5m-14-1.4c.7 0 1.2-.1 1.2-.2L84 20a326 326 0 0 0-15.1.4h2.9c.3.3.5.3.8.2.2 0 1-.2 1.7-.1l1.6-.2h2.3c.4.2.9.2.6 0-.3-.3 1.2 0 1.8.2.3.2.6.2.8 0zm-5.6.2-.4-.2h-.3c0 .2.2.3.3.2zm-13-.4h.2c0-.2-1.9-.5-2.2-.3l.6.4c.8.4.8.4 1 .1 0-.2.2-.3.3-.2Zm2.4-.2c-.2-.3-.9-.3-1 0 0 .2 0 .2-.1.1l-.4-.2c-.4 0-.7.5-.5.7.3.2 2.2-.4 2-.6m19.4.2c0-.3-.6-.4-1-.3-.2.1-.3.2-.2.3.3.2 1.2.2 1.2 0m38.1-4-.3-.3c-.1 0-.2.1-.2.3l.4.2c.1 0 .2-.1.1-.2M4.3 14c-.1-.2-.2-.4-.4-.4s-.4.1-.3.4c0 .3.1.4.3.4s.3-.3.3-.4Zm18.5-.4-.5-.2c-.3 0-.4 0-.2.2s.7.3.7 0m-8.2 0c0-.2-.8-.3-1.2 0-.4.2-.3.2.4.2.5 0 .8 0 .8-.2m3.5 0a1 1 0 0 0-.6-.2c-.2 0-.2 0 0 .2l.4.1c.2 0 .3 0 .2-.2Zm1.1-2.5c-.4 0-.4 0-.1-.1.3 0 .1-.1-.4-.2-.7-.2-.8-.2-1.2.1-.3.3-.2.4.4.4h1.3c.5 0 .5-.1 0-.2m-12.7.2H6c-.2.3-.2.3.2.2.4 0 .5-.2.4-.2Zm6.6-.1c.1-.2-.1-.3-.5-.2-.7 0-1.2.2-.8.4.3.1 1.2 0 1.3-.2m3.6 0c.3-.2.4-.3.2-.3-.6 0-1.4.2-1.4.3 0 .2.5.2 1.2 0m5.1-.2c.1-.1 0-.2-.1-.2-.2 0-.3.1-.3.2l.1.3zm5.1 0s-.1-.2-.3-.2-.3.1-.3.2.1.2.3.2.3-.1.3-.2m-23 .3h-.5c-.3 0-.2.1.2.1H4Zm26.3-.5-.6-.2c-.5 0-.5 0 0 .2s.6.2.6 0M2 8.4H.9c-.1.1.1.2.5.2.3 0 .6 0 .6-.2m1.3.1c0-.1-.7-.2-.8 0zm10.3-.2H13c-.3 0-.2.1.2 0 .4.1.6 0 .4 0m1.8-.4c.3-.3.5-.5.3-.5-.3 0-1 .7-1 1zM163.7 5h-.6zM14.6 7.6c-.1-.2-.2-.1-.2 0l.1.3c.1 0 .2-.2 0-.3Zm11.7-.2c.4-.1.3-.2-.3-.2-.8-.1-1 0-.7.2.2.2.5.2 1 0m9-.2c.2-.1 0-.1-.2 0-.6 0-.7.2-.2.1l.5-.1ZM18 7.4l-.1-.2c-.1 0-.3 0-.4.2l.2.1zm3.3 0-.7-.2c-.5-.2-.6-.2-.6 0s.2.3.7.3h.6Zm2.6-.2-.3-.1c-.2 0-.4 0-.4.2l.4.1c.2 0 .3 0 .3-.2M141.6 3h-.3c-.6 0-.6.2-.2.2zm5-.3c.1-.2 0-.2-.2 0-.3.3-.4.3-.4 0 0-.1 0-.1-.2 0a2 2 0 0 1-.7.3h.4c.6 0 1-.2 1.1-.3m-20.8-.3-.6-.1h-.3c.2.2.9.3.9.1m-82.1.8c1.2 0 1.5-.1.5-.4-.8-.1-2.1 0-2.5.4-.2.1 0 .2.3 0zm2.5-.2-.5-.3-.4.1c0 .2.2.3.5.3.4 0 .6 0 .4-.1m-11.1-.1c-.1-.1-.3-.2-.4-.1l-.5.3h.4c.4 0 .6 0 .5-.2M56.8 1c0-.2-.2-.2-.4-.2-.1 0-.2.2-.1.3.3.2.5.1.5-.1M49.9.9l-.3-.3c-.2 0-.3-.1-.2-.2.2-.1 0-.2-.1 0-.5 0-.5.6.1.6z" clip-rule="evenodd"/></symbol>
   <symbol id="menu" fill="none" viewBox="0 0 40 8"><path stroke="currentColor" stroke-width="1.2" d="M0 2h40M0 6h40"/></symbol>
   <symbol id="step-next" fill="none" viewBox="0 0 18 18"><path stroke="currentColor" stroke-width="1.2" d="M1 9a8 8 0 1 0 16 0A8 8 0 0 0 1 9Zm0 0h13m0 0L9 4m5 5-5 5"/></symbol>
   <symbol id="social-instagram" fill="none" viewBox="0 0 30 30"><path fill="currentColor" d="M18.032 7.5h-6.064A4.474 4.474 0 0 0 7.5 11.968v6.064a4.474 4.474 0 0 0 4.468 4.468h6.064a4.47 4.47 0 0 0 4.468-4.468v-6.064A4.474 4.474 0 0 0 18.032 7.5m2.96 10.532a2.96 2.96 0 0 1-2.96 2.96h-6.064a2.96 2.96 0 0 1-2.96-2.96v-6.064a2.96 2.96 0 0 1 2.96-2.96h6.064a2.96 2.96 0 0 1 2.96 2.96z"/><path fill="currentColor" d="M15 11.121a3.88 3.88 0 1 0-.005 7.76 3.88 3.88 0 0 0 .004-7.76m0 6.247a2.369 2.369 0 1 1 0-4.738 2.369 2.369 0 0 1 0 4.738M18.903 12.08a.96.96 0 1 0 0-1.918.96.96 0 0 0 0 1.918"/></symbol>
+  <symbol id="social-linkedin" fill="none" viewBox="0 0 30 30"><path fill="currentColor" d="M22 22v-5.224c0-2.567-.552-4.528-3.547-4.528-1.444 0-2.407.785-2.8 1.533h-.035V12.48h-2.835V22h2.96v-4.724c0-1.248.232-2.443 1.765-2.443 1.515 0 1.533 1.409 1.533 2.514v4.635h2.96zM7.969 12.48h2.96V22h-2.96zM9.45 7.738c-.945 0-1.712.767-1.712 1.712s.767 1.729 1.712 1.729 1.711-.784 1.711-1.73c0-.944-.766-1.711-1.711-1.711"/></symbol>
 </svg>
 
 <!-- Fixed Navbar -->
@@ -803,7 +45,7 @@ body {
           </span>
         </span>
       </a>
-      <span class="pf-brand-sub">1º DS · ETEC Dra. Maria Augusta Saraiva</span>
+      <span class="pf-brand-sub">Desenvolvedor Front-end · Interfaces Web</span>
     </div>
 
     <nav class="pf-nav-links" aria-label="Navegação principal">
@@ -825,6 +67,12 @@ body {
           <span class="btn__text-text">Projetos</span>
         </span></span>
       </a>
+      <a class="btn btn--link btn--accent btn--text-smaller" href="#trajetoria">
+        <span class="btn__content"><span class="btn__text">
+          <svg class="btn__hover-accent btn__hover-accent--text icon icon-hover" role="presentation" width="173" height="22" viewBox="0 0 173 22" preserveAspectRatio="none"><use href="#hover"></use></svg>
+          <span class="btn__text-text">Trajetória</span>
+        </span></span>
+      </a>
       <a class="btn btn--link btn--accent btn--text-smaller" href="#contato">
         <span class="btn__content"><span class="btn__text">
           <svg class="btn__hover-accent btn__hover-accent--text icon icon-hover" role="presentation" width="173" height="22" viewBox="0 0 173 22" preserveAspectRatio="none"><use href="#hover"></use></svg>
@@ -833,16 +81,16 @@ body {
       </a>
     </nav>
 
-    <button id="pf-open-menu" class="pf-menu-btn" type="button" aria-label="Abrir menu">
-      <svg width="36" height="10" viewBox="0 0 40 8"><use href="#menu"></use></svg>
+    <button id="pf-open-menu" class="pf-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="pf-drawer">
+      <svg width="36" height="10" viewBox="0 0 40 8" aria-hidden="true"><use href="#menu"></use></svg>
     </button>
   </div>
 </header>
 
 <!-- Mobile Drawer -->
-<div id="pf-drawer" aria-hidden="true">
+<div id="pf-drawer" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
   <div class="pf-drawer-top">
-    <span class="pf-card-label" style="margin:0;">FELIPE FIALHO · 1º DS</span>
+    <span class="pf-card-label" style="margin:0;">FELIPE FIALHO · FRONT-END</span>
     <button id="pf-close-menu" class="pf-drawer-close" type="button">Fechar</button>
   </div>
   <nav class="pf-drawer-nav" aria-label="Menu mobile">
@@ -850,316 +98,344 @@ body {
     <a href="#sobre">Sobre mim</a>
     <a href="#habilidades">Habilidades</a>
     <a href="#projetos">Projetos</a>
+    <a href="#trajetoria">Trajetória</a>
     <a href="#contato">Contato</a>
   </nav>
-  <p style="margin:0;font-size:13px;color:rgba(255,255,255,.65);">ETEC Dra. Maria Augusta Saraiva · Desenvolvimento de Sistemas</p>
+  <p style="margin:0;font-size:13px;color:rgba(255,255,255,.65);">Desenvolvimento de Sistemas · Interfaces Web &amp; Produto</p>
 </div>
 
-<!-- 1. HERO -->
-<section id="inicio" class="pf-section pf-section--hero ui-orange ui-background" data-theme="ui-orange">
-  <canvas id="pf-hero-canvas" aria-hidden="true"></canvas>
-  <div class="pf-container">
-    <div class="pf-eyebrow">
-      <span class="dot" aria-hidden="true"></span>
-      <span>Portfólio Escolar · 1º Ano Desenvolvimento de Sistemas</span>
-    </div>
-
-    <div class="pf-title-wrap">
-      <h1 class="pf-display">FELIPE<br>FIALHO</h1>
-      <img class="pf-deco-star icon-shake" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/star.svg" alt="" aria-hidden="true">
-      <img class="pf-deco-line" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/line.svg" alt="" aria-hidden="true">
-    </div>
-
-    <div class="pf-hero-grid">
-      <div>
-        <p class="pf-hero-quote">
-          “Minha vida é <strong>Esporte</strong> e meu foco atualmente é aprimorar minha <strong>Startup</strong> — criando interfaces web modernas e soluções que fazem diferença.”
-        </p>
-        <div class="pf-hero-meta">
-          <span>ETEC Dra. Maria Augusta Saraiva</span>
-          <span>Foco: Interfaces &amp; Front-end</span>
-          <span>1º Ano · DS</span>
-        </div>
+<main id="conteudo-principal">
+  <!-- 1. HERO -->
+  <section id="inicio" class="pf-section pf-section--hero ui-orange ui-background" data-theme="ui-orange">
+    <canvas id="pf-hero-canvas" aria-hidden="true"></canvas>
+    <div class="pf-container">
+      <div class="pf-eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Desenvolvedor Front-end · Aberto a Estágio &amp; Projetos</span>
       </div>
 
-      <div class="pf-hero-actions">
-        <div class="pf-cta-row">
-          <img class="pf-cta-arrow icon-shake-reverse" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/promo-arrow.svg" alt="" aria-hidden="true">
-          <a class="btn btn--primary btn--accent btn--large" href="#projetos">
-            <span class="btn__content">
-              <span class="btn__text">
-                <svg class="btn__hover-accent btn__hover-accent--text icon icon-hover" role="presentation" width="173" height="22" viewBox="0 0 173 22" preserveAspectRatio="none"><use href="#hover"></use></svg>
-                Ver projetos
+      <div class="pf-title-wrap">
+        <h1 class="pf-display">FELIPE<br>FIALHO</h1>
+        <img class="pf-deco-star icon-shake" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/star.svg" alt="" aria-hidden="true">
+        <img class="pf-deco-line" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/line.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="pf-hero-grid">
+        <div>
+          <p class="pf-hero-quote">
+            Construindo <strong>interfaces web modernas</strong> e produtos digitais com a disciplina do <strong>esporte</strong> e foco na minha <strong>startup</strong>.
+          </p>
+          <div class="pf-hero-meta">
+            <span>Front-end &amp; UI</span>
+            <span>HTML5 · CSS3 · JavaScript · Supabase</span>
+            <span>ETEC Dra. Maria Augusta Saraiva</span>
+          </div>
+        </div>
+
+        <div class="pf-hero-actions">
+          <div class="pf-cta-row">
+            <img class="pf-cta-arrow icon-shake-reverse" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/promo-arrow.svg" alt="" aria-hidden="true">
+            <a class="btn btn--primary btn--accent btn--large" href="#projetos">
+              <span class="btn__content">
+                <span class="btn__text">
+                  <svg class="btn__hover-accent btn__hover-accent--text icon icon-hover" role="presentation" width="173" height="22" viewBox="0 0 173 22" preserveAspectRatio="none"><use href="#hover"></use></svg>
+                  Ver projetos
+                </span>
+                <svg class="btn__icon icon icon-step-next" role="presentation" width="18" height="18" viewBox="0 0 18 18"><use href="#step-next"></use></svg>
               </span>
-              <svg class="btn__icon icon icon-step-next" role="presentation" width="18" height="18" viewBox="0 0 18 18"><use href="#step-next"></use></svg>
-            </span>
-          </a>
-          <a class="pf-btn-secondary" href="#sobre">Sobre mim</a>
+            </a>
+            <a class="pf-btn-secondary" href="#contato">Entrar em contato</a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 2. SOBRE MIM -->
-<section id="sobre" class="pf-section ui-green ui-background" data-theme="ui-green">
-  <div class="pf-container pf-reveal">
-    <div class="pf-title-wrap">
-      <h2 class="pf-display pf-display--section">SOBRE MIM</h2>
-      <img class="pf-deco-star icon-shake" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/star.svg" alt="" aria-hidden="true">
-    </div>
-
-    <div class="pf-about-grid">
-      <div>
-        <p class="pf-lead">
-          Curiosidade desde cedo, disciplina do esporte e foco em construir interfaces que resolvem problemas reais.
-        </p>
-        <p class="pf-body">
-          Escolhi o curso de <strong>Desenvolvimento de Sistemas</strong> porque desde moleque já era muito ligado à tecnologia, principalmente por influência do meu irmão mais velho. Em casa, qualquer problema com aplicativos ou com o próprio sistema operacional caía na minha mão — e eu adorava fuçar no meu celular antigo, testar jogos e entender como tudo funcionava por trás das telas.
-        </p>
-        <p class="pf-body">
-          Hoje, no <strong>1º ano da ETEC Dra. Maria Augusta Saraiva</strong>, estou transformando essa curiosidade em base técnica sólida. O que mais gosto na área é <strong>criar interfaces e sites</strong>, cuidando tanto do visual quanto da experiência de quem usa.
-        </p>
-        <p class="pf-body">
-          Fora da frente do computador, o <strong>esporte</strong> faz parte da minha vida e me ensina constância, trabalho em equipe e mentalidade de evolução — exatamente o que aplico todos os dias para aprimorar minha startup e me preparar para futuras oportunidades de estágio.
-        </p>
+  <!-- 2. SOBRE MIM -->
+  <section id="sobre" class="pf-section ui-green ui-background" data-theme="ui-green">
+    <div class="pf-container pf-reveal">
+      <div class="pf-title-wrap">
+        <h2 class="pf-display pf-display--section">SOBRE MIM</h2>
+        <img class="pf-deco-star icon-shake" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/star.svg" alt="" aria-hidden="true">
       </div>
 
-      <div class="pf-info-stack">
-        <article class="pf-card-dark">
-          <span class="pf-card-label">Formação Atual</span>
-          <h3>ETEC Dra. Maria Augusta Saraiva</h3>
-          <p>1º ano do Ensino Médio integrado ao Técnico em Desenvolvimento de Sistemas.</p>
-        </article>
-        <article class="pf-card-dark">
-          <span class="pf-card-label">O que mais curto criar</span>
-          <h3>Interfaces &amp; Sites</h3>
-          <p>Desenvolvimento front-end com foco em clareza visual, usabilidade e código organizado.</p>
-        </article>
-        <article class="pf-card-dark">
-          <span class="pf-card-label">Objetivo</span>
-          <h3>Evolução, Startup &amp; Estágio</h3>
-          <p>Aprender cada vez mais, participar de projetos reais, fortalecer minha startup e conquistar meu primeiro estágio em tecnologia.</p>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3. HABILIDADES -->
-<section id="habilidades" class="pf-section ui-pink ui-background" data-theme="ui-pink">
-  <div class="pf-container pf-reveal">
-    <div class="pf-title-wrap">
-      <h2 class="pf-display pf-display--section">SKILLS &amp; STACK</h2>
-      <img class="pf-deco-star" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/helix-decoration.svg" alt="" aria-hidden="true">
-    </div>
-
-    <div class="pf-skills-grid">
-      <article class="pf-skill-panel">
-        <span class="pf-card-label">Desenvolvimento Web</span>
-        <h3>Linguagens &amp; Front-end</h3>
-        <ul class="pf-skill-list">
-          <li class="pf-skill-item">
-            <div class="pf-skill-head">
-              <strong>HTML5</strong>
-              <code>Estruturação</code>
-            </div>
-            <p>Criação de páginas semânticas, acessíveis e organizadas para aplicações web e portfólios.</p>
-          </li>
-          <li class="pf-skill-item">
-            <div class="pf-skill-head">
-              <strong>CSS3</strong>
-              <code>Estilo &amp; Layout</code>
-            </div>
-            <p>Estilização responsiva com Flexbox, Grid, variáveis CSS e adaptação para desktop e celular.</p>
-          </li>
-          <li class="pf-skill-item">
-            <div class="pf-skill-head">
-              <strong>JavaScript</strong>
-              <code>Interatividade</code>
-            </div>
-            <p>Manipulação do DOM, lógica de interface, eventos e integração com dados no front-end.</p>
-          </li>
-        </ul>
-      </article>
-
-      <article class="pf-skill-panel">
-        <span class="pf-card-label">Ecossistema &amp; Fluxo</span>
-        <h3>Ferramentas &amp; Dados</h3>
-        <ul class="pf-skill-list">
-          <li class="pf-skill-item">
-            <div class="pf-skill-head">
-              <strong>Supabase</strong>
-              <code>Backend / Banco</code>
-            </div>
-            <p>Uso de banco de dados e recursos conectados diretamente ao front-end dos projetos.</p>
-          </li>
-          <li class="pf-skill-item">
-            <div class="pf-skill-head">
-              <strong>Git &amp; GitHub</strong>
-              <code>Versionamento</code>
-            </div>
-            <p>Controle de versões, organização de repositórios e colaboração em código em equipe.</p>
-          </li>
-          <li class="pf-skill-item">
-            <div class="pf-skill-head">
-              <strong>Canva</strong>
-              <code>Design Visual</code>
-            </div>
-            <p>Apoio na criação de peças visuais, identidade e apresentação de ideias de projeto.</p>
-          </li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="pf-pills" aria-label="Competências complementares">
-      <span class="pf-pill">Administração de Projetos</span>
-      <span class="pf-pill">Resolução de Bugs</span>
-      <span class="pf-pill">Trabalho em Equipe</span>
-      <span class="pf-pill">Disciplina do Esporte</span>
-      <span class="pf-pill">Mentalidade de Startup</span>
-    </div>
-  </div>
-</section>
-
-<!-- 4. PROJETOS -->
-<section id="projetos" class="pf-section ui-blue ui-background" data-theme="ui-blue">
-  <div class="pf-container pf-reveal">
-    <div class="pf-title-wrap">
-      <h2 class="pf-display pf-display--section">PROJETOS</h2>
-      <img class="pf-deco-star icon-shake" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/9.testimonials/speech-balloon.svg" alt="" aria-hidden="true">
-    </div>
-
-    <div class="pf-projects-wrap">
-      <!-- Featured Project: Echo Mind -->
-      <article class="pf-project-featured">
+      <div class="pf-about-grid">
         <div>
-          <span class="pf-card-label">Projeto em Destaque · Trabalho em Equipe</span>
-          <h3>Echo Mind</h3>
-          <p class="pf-project-desc">
-            Aplicação web criada com o propósito de <strong>ajudar na saúde emocional dos jovens</strong>, oferecendo uma interface acolhedora, direta e pensada para facilitar o acesso a apoio e bem-estar.
+          <p class="pf-lead">
+            Curiosidade técnica desde cedo, disciplina do esporte e foco em construir interfaces claras que resolvem problemas reais.
           </p>
-
-          <div class="pf-project-role">
-            <strong>Minha atuação no projeto</strong>
-            <p>Atuo na <strong>administração do projeto</strong> e na <strong>resolução de bugs</strong>, ajudando a organizar as entregas da equipe e garantindo que a interface e as funcionalidades rodem sem falhas.</p>
-          </div>
-
-          <div class="pf-tech-tags" aria-label="Tecnologias do Echo Mind">
-            <span class="pf-tech-tag">HTML5</span>
-            <span class="pf-tech-tag">CSS3</span>
-            <span class="pf-tech-tag">JavaScript</span>
-            <span class="pf-tech-tag">Banco de dados no Front-end</span>
-          </div>
-        </div>
-
-        <div class="pf-project-actions">
-          <button id="pf-open-modal" class="pf-btn-accent-solid" type="button">Detalhes do projeto</button>
-          <a class="pf-btn-outline-light" href="https://github.com/feliphmas" target="_blank" rel="noopener noreferrer">Ver GitHub (@feliphmas)</a>
-        </div>
-      </article>
-
-      <!-- Future / Startup Card -->
-      <aside class="pf-project-side">
-        <div>
-          <span class="pf-card-label">Em Evolução · 2026</span>
-          <h3>Startup &amp; Próximos Projetos</h3>
-          <p>
-            Como aluno do 1º ano de Desenvolvimento de Sistemas, estou construindo uma base forte e usando cada desafio da ETEC para evoluir minha startup e publicar novos repositórios no GitHub.
+          <p class="pf-body">
+            Meu interesse por tecnologia começou cedo, por influência do meu irmão mais velho. Em casa, qualquer problema com aplicativos ou sistemas operacionais passava pela minha mão — e foi explorando dispositivos e testando soluções que decidi seguir para o desenvolvimento de software.
+          </p>
+          <p class="pf-body">
+            Atualmente curso <strong>Desenvolvimento de Sistemas na ETEC Dra. Maria Augusta Saraiva</strong> (1º ano), aplicando a base técnica em projetos práticos. Minha maior afinidade é com o <strong>desenvolvimento front-end</strong>: transformar ideias em interfaces responsivas, organizadas e agradáveis de usar.
+          </p>
+          <p class="pf-body">
+            O <strong>esporte</strong> faz parte da minha rotina e reforça valores que levo para o código — constância, trabalho em equipe e mentalidade de evolução contínua, seja na minha startup ou em futuras oportunidades de estágio.
           </p>
         </div>
 
+        <div class="pf-info-stack">
+          <!-- TODO: Substituir o placeholder abaixo pela foto profissional do Felipe -->
+          <div class="pf-photo-card" aria-label="Espaço reservado para foto de perfil">
+            <span class="pf-card-label">Perfil</span>
+            <p class="pf-photo-placeholder">Foto profissional em breve</p>
+          </div>
+
+          <article class="pf-card-dark">
+            <span class="pf-card-label">Formação Técnica</span>
+            <h3>ETEC Dra. Maria Augusta Saraiva</h3>
+            <p>Ensino Médio integrado ao Técnico em Desenvolvimento de Sistemas.</p>
+          </article>
+          <article class="pf-card-dark">
+            <span class="pf-card-label">Especialidade em Foco</span>
+            <h3>Interfaces &amp; Front-end</h3>
+            <p>Criação de sites e aplicações web responsivas com foco em clareza visual, usabilidade e código limpo.</p>
+          </article>
+          <article class="pf-card-dark">
+            <span class="pf-card-label">Objetivo Profissional</span>
+            <h3>Startup &amp; Primeiro Estágio</h3>
+            <p>Evoluir minha startup, colaborar em projetos reais e conquistar minha primeira oportunidade de estágio em tecnologia.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HABILIDADES -->
+  <section id="habilidades" class="pf-section ui-pink ui-background" data-theme="ui-pink">
+    <div class="pf-container pf-reveal">
+      <div class="pf-title-wrap">
+        <h2 class="pf-display pf-display--section">SKILLS &amp; STACK</h2>
+        <img class="pf-deco-star" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/common/helix-decoration.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="pf-skills-grid">
+        <article class="pf-skill-panel">
+          <span class="pf-card-label">Desenvolvimento Web</span>
+          <h3>Linguagens &amp; Front-end</h3>
+          <ul class="pf-skill-list">
+            <li class="pf-skill-item">
+              <div class="pf-skill-head">
+                <strong>HTML5</strong>
+                <code>Estruturação</code>
+              </div>
+              <p>Criação de páginas semânticas, acessíveis e bem estruturadas para aplicações web.</p>
+            </li>
+            <li class="pf-skill-item">
+              <div class="pf-skill-head">
+                <strong>CSS3</strong>
+                <code>Estilo &amp; Layout</code>
+              </div>
+              <p>Layouts responsivos com Flexbox, Grid, variáveis CSS e adaptação fluida para desktop e mobile.</p>
+            </li>
+            <li class="pf-skill-item">
+              <div class="pf-skill-head">
+                <strong>JavaScript</strong>
+                <code>Interatividade</code>
+              </div>
+              <p>Manipulação do DOM, lógica de interface, eventos e consumo de dados no front-end.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="pf-skill-panel">
+          <span class="pf-card-label">Ecossistema &amp; Fluxo</span>
+          <h3>Ferramentas &amp; Dados</h3>
+          <ul class="pf-skill-list">
+            <li class="pf-skill-item">
+              <div class="pf-skill-head">
+                <strong>Supabase</strong>
+                <code>Backend / Banco</code>
+              </div>
+              <p>Integração de banco de dados e recursos em nuvem conectados diretamente ao front-end.</p>
+            </li>
+            <li class="pf-skill-item">
+              <div class="pf-skill-head">
+                <strong>Git &amp; GitHub</strong>
+                <code>Versionamento</code>
+              </div>
+              <p>Controle de versões, organização de repositórios e fluxo de colaboração em equipe.</p>
+            </li>
+            <li class="pf-skill-item">
+              <div class="pf-skill-head">
+                <strong>Canva</strong>
+                <code>Design Visual</code>
+              </div>
+              <p>Apoio na criação de peças visuais, identidade e apresentação de produtos digitais.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="pf-pills" aria-label="Competências complementares">
+        <span class="pf-pill">Gestão de Projetos</span>
+        <span class="pf-pill">Resolução de Bugs</span>
+        <span class="pf-pill">Trabalho em Equipe</span>
+        <span class="pf-pill">Disciplina do Esporte</span>
+        <span class="pf-pill">Visão de Produto</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROJETOS -->
+  <section id="projetos" class="pf-section ui-blue ui-background" data-theme="ui-blue">
+    <div class="pf-container pf-reveal">
+      <div class="pf-title-wrap">
+        <h2 class="pf-display pf-display--section">PROJETOS</h2>
+        <img class="pf-deco-star icon-shake" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/9.testimonials/speech-balloon.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="pf-projects-wrap">
+        <!-- Featured Project: Echo Mind -->
+        <article class="pf-project-featured">
+          <div>
+            <!-- TODO: Substituir o placeholder abaixo pelo print da interface do Echo Mind -->
+            <div class="pf-project-preview" aria-label="Prévia visual do projeto Echo Mind">
+              <span>Preview da interface · Echo Mind (imagem em breve)</span>
+            </div>
+
+            <span class="pf-card-label">Projeto em Destaque · Trabalho em Equipe</span>
+            <h3>Echo Mind</h3>
+            <p class="pf-project-desc">
+              Aplicação web criada com o propósito de <strong>apoiar a saúde emocional dos jovens</strong>, oferecendo uma interface acolhedora, acessível e intuitiva para facilitar o acesso a bem-estar.
+            </p>
+
+            <div class="pf-project-role">
+              <strong>Minha atuação no projeto</strong>
+              <p>Responsável pela <strong>administração do projeto</strong> (organização de entregas e alinhamento da equipe) e pela <strong>resolução de bugs no front-end</strong>, garantindo estabilidade na interface e nas integrações.</p>
+            </div>
+
+            <div class="pf-tech-tags" aria-label="Tecnologias do Echo Mind">
+              <span class="pf-tech-tag">HTML5</span>
+              <span class="pf-tech-tag">CSS3</span>
+              <span class="pf-tech-tag">JavaScript</span>
+              <span class="pf-tech-tag">Banco de Dados</span>
+            </div>
+          </div>
+
+          <div class="pf-project-actions">
+            <button id="pf-open-modal" class="pf-btn-accent-solid" type="button">Ver estudo de caso</button>
+            <a class="pf-btn-outline-light" href="https://github.com/feliphmas" target="_blank" rel="noopener noreferrer">Repositórios no GitHub</a>
+          </div>
+        </article>
+
+        <!-- Startup / Next Projects Card -->
+        <aside class="pf-project-side">
+          <div>
+            <!-- TODO: Substituir pelo print da startup ou segundo projeto quando disponível -->
+            <div class="pf-project-preview" aria-label="Prévia visual da startup em desenvolvimento">
+              <span>Preview · Startup em desenvolvimento (em breve)</span>
+            </div>
+
+            <span class="pf-card-label">Em Construção · 2026</span>
+            <h3>Startup &amp; Próximas Entregas</h3>
+            <p>
+              Desenvolvimento contínuo da minha startup própria e de novas interfaces web, unindo front-end responsivo, banco de dados com Supabase e boas práticas de versionamento no GitHub.
+            </p>
+          </div>
+
+          <div>
+            <div class="pf-tech-tags" style="margin-bottom:16px;">
+              <span class="pf-tech-tag">Interfaces Web</span>
+              <span class="pf-tech-tag">Supabase</span>
+              <span class="pf-tech-tag">GitHub</span>
+            </div>
+            <a class="pf-btn-outline-light" href="https://github.com/feliphmas?tab=repositories" target="_blank" rel="noopener noreferrer">Acompanhar no GitHub</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TRAJETÓRIA & OBJETIVOS -->
+  <section id="trajetoria" class="pf-section ui-dark ui-background" data-theme="ui-dark">
+    <div class="pf-container pf-reveal">
+      <div class="pf-title-wrap">
+        <h2 class="pf-display pf-display--section">TRAJETÓRIA</h2>
+      </div>
+
+      <div class="pf-timeline">
+        <article class="pf-step">
+          <span class="pf-card-label">Base · Curiosidade Técnica</span>
+          <h3>Primeiros passos na tecnologia</h3>
+          <p>Influenciado pelo irmão mais velho, comecei resolvendo problemas práticos em celulares, aplicativos e sistemas, o que despertou meu interesse por programação.</p>
+        </article>
+        <article class="pf-step">
+          <span class="pf-card-label">2026 · Formação &amp; Prática</span>
+          <h3>Desenvolvimento de Sistemas</h3>
+          <p>Estudante na ETEC Dra. Maria Augusta Saraiva, unindo a prática de HTML5, CSS3, JavaScript e Supabase com atuação no Echo Mind e na minha startup.</p>
+        </article>
+        <article class="pf-step">
+          <span class="pf-card-label">Próximo Passo</span>
+          <h3>Projetos &amp; Estágio em Front-end</h3>
+          <p>Aberto a novos desafios, colaborações em equipe e oportunidades de estágio para crescer como desenvolvedor front-end com a disciplina que trago do esporte.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTATO & RODAPÉ -->
+  <section id="contato" class="pf-section ui-orange ui-background" data-theme="ui-orange">
+    <div class="pf-container pf-reveal">
+      <div class="pf-title-wrap">
+        <h2 class="pf-display pf-display--section">VAMOS<br>CONVERSAR</h2>
+        <img class="pf-deco-star" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/10.join-us/us-word.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="pf-contact-grid">
         <div>
-          <div class="pf-tech-tags" style="margin-bottom:16px;">
-            <span class="pf-tech-tag">Interfaces Web</span>
-            <span class="pf-tech-tag">Supabase</span>
-            <span class="pf-tech-tag">GitHub</span>
-          </div>
-          <a class="pf-btn-outline-light" href="https://github.com/feliphmas?tab=repositories" target="_blank" rel="noopener noreferrer">Acompanhar repositórios</a>
+          <p class="pf-lead" style="color:var(--t-heading);">
+            Disponível para oportunidades de estágio, freelas em front-end, projetos em equipe e conversas sobre tecnologia e produto.
+          </p>
+          <p class="pf-body" style="color:var(--t-heading);opacity:.88;margin-bottom:0;">
+            Entre em contato diretamente por e-mail ou acompanhe meu trabalho nas redes abaixo.
+          </p>
         </div>
-      </aside>
-    </div>
-  </div>
-</section>
 
-<!-- 5. TRAJETÓRIA & OBJETIVOS -->
-<section id="trajetoria" class="pf-section ui-dark ui-background" data-theme="ui-dark">
-  <div class="pf-container pf-reveal">
-    <div class="pf-title-wrap">
-      <h2 class="pf-display pf-display--section">TRAJETÓRIA</h2>
-    </div>
+        <div class="pf-contact-list">
+          <div class="pf-contact-card">
+            <a href="mailto:felipefialho2010.cruz@gmail.com" style="color:inherit;text-decoration:none;min-width:0;">
+              <small>E-mail</small>
+              <strong>felipefialho2010.cruz@gmail.com</strong>
+            </a>
+            <button id="pf-copy-email" class="pf-copy-btn" type="button" data-email="felipefialho2010.cruz@gmail.com">Copiar</button>
+          </div>
 
-    <div class="pf-timeline">
-      <article class="pf-step">
-        <span class="pf-card-label">Base · Infância &amp; Curiosidade</span>
-        <h3>Primeiros passos na tecnologia</h3>
-        <p>Influenciado pelo irmão mais velho, comecei ajudando a resolver problemas em celulares, aplicativos e sistemas, despertando a vontade de entender como tudo era programado.</p>
-      </article>
-      <article class="pf-step">
-        <span class="pf-card-label">2026 · 1º Ano ETEC</span>
-        <h3>Desenvolvimento de Sistemas</h3>
-        <p>Estudante na ETEC Dra. Maria Augusta Saraiva, unindo a prática de HTML, CSS, JavaScript e Supabase com atuação no projeto Echo Mind e na minha startup.</p>
-      </article>
-      <article class="pf-step">
-        <span class="pf-card-label">Próximo Passo</span>
-        <h3>Projetos &amp; Futuro Estágio</h3>
-        <p>Aberto a novos desafios escolares, colaborações em equipe e oportunidades para crescer como desenvolvedor front-end com a mesma disciplina que levo do esporte.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 6. CONTATO & RODAPÉ -->
-<section id="contato" class="pf-section ui-orange ui-background" data-theme="ui-orange">
-  <div class="pf-container pf-reveal">
-    <div class="pf-title-wrap">
-      <h2 class="pf-display pf-display--section">VAMOS<br>CONVERSAR</h2>
-      <img class="pf-deco-star" src="assets/overview/assets/follow.art/_ipx/v_1790259308492/images/landing/10.join-us/us-word.svg" alt="" aria-hidden="true">
-    </div>
-
-    <div class="pf-contact-grid">
-      <div>
-        <p class="pf-lead" style="color:var(--t-heading);">
-          Quer trocar uma ideia sobre tecnologia, conhecer o Echo Mind, acompanhar minha startup ou falar sobre projetos e estágio?
-        </p>
-        <p class="pf-body" style="color:var(--t-heading);opacity:.88;margin-bottom:0;">
-          Me chame por e-mail ou acompanhe meu código e rotina pelas redes abaixo.
-        </p>
-      </div>
-
-      <div class="pf-contact-list">
-        <div class="pf-contact-card">
-          <a href="mailto:felipefialho2010.cruz@gmail.com" style="color:inherit;text-decoration:none;min-width:0;">
-            <small>E-mail</small>
-            <strong>felipefialho2010.cruz@gmail.com</strong>
+          <a class="pf-contact-card" href="https://github.com/feliphmas" target="_blank" rel="noopener noreferrer">
+            <div>
+              <small>GitHub</small>
+              <strong>github.com/feliphmas</strong>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><use href="#step-next"></use></svg>
           </a>
-          <button id="pf-copy-email" class="pf-copy-btn" type="button" data-email="felipefialho2010.cruz@gmail.com">Copiar</button>
+
+          <!-- TODO: Atualizar com o link exato do seu perfil no LinkedIn -->
+          <a class="pf-contact-card" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <small>LinkedIn</small>
+              <strong>Felipe Fialho (adicionar link do perfil)</strong>
+            </div>
+            <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><use href="#social-linkedin"></use></svg>
+          </a>
+
+          <a class="pf-contact-card" href="https://instagram.com/feliph_xt1" target="_blank" rel="noopener noreferrer">
+            <div>
+              <small>Instagram</small>
+              <strong>@feliph_xt1</strong>
+            </div>
+            <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><use href="#social-instagram"></use></svg>
+          </a>
         </div>
-
-        <a class="pf-contact-card" href="https://github.com/feliphmas" target="_blank" rel="noopener noreferrer">
-          <div>
-            <small>GitHub</small>
-            <strong>github.com/feliphmas</strong>
-          </div>
-          <svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><use href="#step-next"></use></svg>
-        </a>
-
-        <a class="pf-contact-card" href="https://instagram.com/feliph_xt1" target="_blank" rel="noopener noreferrer">
-          <div>
-            <small>Instagram</small>
-            <strong>@feliph_xt1</strong>
-          </div>
-          <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><use href="#social-instagram"></use></svg>
-        </a>
       </div>
-    </div>
 
-    <footer class="pf-footer">
-      <span>2026 © Felipe Fialho · 1º DS — ETEC Dra. Maria Augusta Saraiva</span>
-      <span>Baseado no <a href="design-system.html">Design System do projeto</a></span>
-    </footer>
-  </div>
-</section>
+      <footer class="pf-footer">
+        <span>2026 © Felipe Fialho · Desenvolvedor Front-end</span>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </footer>
+    </div>
+  </section>
+</main>
 
 <!-- Modal de Detalhes do Echo Mind -->
 <div id="pf-modal-backdrop" class="pf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pf-modal-title" aria-hidden="true">
@@ -1172,10 +448,10 @@ body {
       <button id="pf-close-modal" class="pf-drawer-close" type="button">Fechar</button>
     </div>
     <p>
-      <strong>Objetivo:</strong> O Echo Mind nasceu para apoiar a saúde emocional dos jovens, oferecendo uma experiência digital acessível e sensível ao público escolar e adolescente.
+      <strong>Objetivo:</strong> O Echo Mind nasceu para apoiar a saúde emocional dos jovens, oferecendo uma experiência digital acessível, clara e acolhedora para o público adolescente.
     </p>
     <p>
-      <strong>Responsabilidades de Felipe Fialho:</strong> Administração do projeto (organização de tarefas, alinhamento entre integrantes e acompanhamento do cronograma) e resolução de bugs no código front-end.
+      <strong>Responsabilidades de Felipe Fialho:</strong> Administração do projeto (organização de tarefas, alinhamento entre integrantes e acompanhamento de entregas) e resolução de bugs no código front-end.
     </p>
     <p>
       <strong>Tecnologias aplicadas:</strong> HTML5, CSS3, JavaScript e integração de banco de dados no front-end, com versionamento via Git e GitHub.
@@ -1187,133 +463,6 @@ body {
   </div>
 </div>
 
-<script>
-(function () {
-  /* 1. Dynamic header theme matching visible section (Design System behavior) */
-  var header = document.getElementById('pf-header');
-  var sections = [].slice.call(document.querySelectorAll('section[data-theme]'));
-  var themes = ['ui-orange', 'ui-green', 'ui-pink', 'ui-blue', 'ui-dark'];
-
-  function updateHeaderTheme() {
-    var y = window.scrollY + 80;
-    header.classList.toggle('is-scrolled', window.scrollY > 12);
-    var active = sections[0];
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].offsetTop <= y) active = sections[i];
-    }
-    if (!active) return;
-    var nextTheme = active.getAttribute('data-theme');
-    themes.forEach(function (t) { header.classList.toggle(t, t === nextTheme); });
-  }
-  window.addEventListener('scroll', updateHeaderTheme, { passive: true });
-  updateHeaderTheme();
-
-  /* 2. Mobile drawer */
-  var drawer = document.getElementById('pf-drawer');
-  var openMenu = document.getElementById('pf-open-menu');
-  var closeMenu = document.getElementById('pf-close-menu');
-  function setDrawer(open) {
-    drawer.classList.toggle('is-open', open);
-    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-  }
-  openMenu.addEventListener('click', function () { setDrawer(true); });
-  closeMenu.addEventListener('click', function () { setDrawer(false); });
-  drawer.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { setDrawer(false); });
-  });
-
-  /* 3. Modal for Echo Mind */
-  var backdrop = document.getElementById('pf-modal-backdrop');
-  var openModal = document.getElementById('pf-open-modal');
-  var closeModal = document.getElementById('pf-close-modal');
-  var closeModal2 = document.getElementById('pf-close-modal-2');
-  function setModal(open) {
-    backdrop.classList.toggle('is-open', open);
-    backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
-  }
-  openModal.addEventListener('click', function () { setModal(true); });
-  closeModal.addEventListener('click', function () { setModal(false); });
-  closeModal2.addEventListener('click', function () { setModal(false); });
-  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) setModal(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { setModal(false); setDrawer(false); }
-  });
-
-  /* 4. Copy email helper */
-  var copyBtn = document.getElementById('pf-copy-email');
-  copyBtn.addEventListener('click', function () {
-    var email = copyBtn.getAttribute('data-email');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(function () {
-        copyBtn.textContent = 'Copiado!';
-        setTimeout(function () { copyBtn.textContent = 'Copiar'; }, 2000);
-      });
-    } else {
-      copyBtn.textContent = email;
-    }
-  });
-
-  /* 5. Scroll reveal */
-  var reveals = [].slice.call(document.querySelectorAll('.pf-reveal'));
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* 6. Lightweight rotating geometric ring in Hero canvas (inspired by DS Intro field) */
-  var canvas = document.getElementById('pf-hero-canvas');
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (canvas && canvas.getContext && !reduceMotion) {
-    var ctx = canvas.getContext('2d');
-    var w = 0, h = 0, t = 0;
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.floor(w * dpr));
-      canvas.height = Math.max(1, Math.floor(h * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      var cx = w * 0.74;
-      var cy = h * 0.44;
-      var r = Math.min(w, h) * 0.34;
-      var count = 9;
-      for (var i = 0; i < count; i++) {
-        var angle = t + (i / count) * Math.PI * 2;
-        var x = cx + Math.cos(angle) * r;
-        var y = cy + Math.sin(angle) * (r * 0.56);
-        var scale = 0.75 + 0.25 * Math.sin(angle);
-        var cw = 84 * scale;
-        var ch = 114 * scale;
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(Math.sin(angle) * 0.24);
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.22)';
-        ctx.lineWidth = 1.5;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-        ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
-        ctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
-        ctx.restore();
-      }
-      t += 0.004;
-      requestAnimationFrame(draw);
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    requestAnimationFrame(draw);
-  }
-})();
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
